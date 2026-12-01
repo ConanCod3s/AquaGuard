@@ -1,5 +1,11 @@
-
-import { jest, describe, test, expect, beforeEach, afterEach } from "@jest/globals";
+import {
+  jest,
+  describe,
+  test,
+  expect,
+  beforeEach,
+  afterEach,
+} from "@jest/globals";
 import worker from "./index.js";
 
 const BASE_URL = "https://aquaguard.test";
@@ -61,17 +67,38 @@ function createChatRequest({
   });
 }
 
-// Mocks the Firestore lookup used to check user approval.
+// Mocks Firestore lookups for user approval and current tank readings.
 // This allows us to test approved and unapproved users
 // without connecting to a live Firebase database.
 function mockUserApproval(approved) {
-  globalThis.fetch = jest.fn().mockResolvedValueOnce({
-    ok: true,
-    json: async () => ({
-      fields: {
-        approved: { booleanValue: approved },
-      },
-    }),
+  globalThis.fetch = jest.fn().mockImplementation(async (url) => {
+    if (String(url).endsWith(`/tanks/${testTank.id}`)) {
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          fields: Object.fromEntries(
+            Object.entries(testTank).map(([key, value]) => [
+              key,
+              typeof value === "number"
+                ? { doubleValue: value }
+                : { stringValue: value },
+            ]),
+          ),
+        }),
+      };
+    }
+    if (!String(url).includes("/documents/users/")) {
+      throw new Error(`Unexpected Firestore request: ${url}`);
+    }
+    return {
+      ok: true,
+      json: async () => ({
+        fields: {
+          approved: { booleanValue: approved },
+        },
+      }),
+    };
   });
 }
 
@@ -235,9 +262,7 @@ describe("AquaGuard AI Worker", () => {
     // Temperature must be labeled in Fahrenheit to match stored readings.
     const aiRequest = env.AI.run.mock.calls[0][1];
 
-    expect(aiRequest.messages[0].content).toContain(
-      "Temperature: 77 °F"
-    );
+    expect(aiRequest.messages[0].content).toContain("Temperature: 77 °F");
   });
 
   // An empty AI response should produce an error rather than
