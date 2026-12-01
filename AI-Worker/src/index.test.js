@@ -102,22 +102,6 @@ function mockUserApproval(approved) {
   });
 }
 
-function mockTankRead() {
-  globalThis.fetch.mockResolvedValueOnce({
-    ok: true,
-    json: async () => ({
-      fields: Object.fromEntries(
-        Object.entries(testTank).map(([key, value]) => [
-          key,
-          typeof value === "number"
-            ? { doubleValue: value }
-            : { stringValue: value },
-        ]),
-      ),
-    }),
-  });
-}
-
 // Creates a mock Cloudflare environment with AI and analytics bindings.
 // Each test can control the AI response without calling the real model.
 function createEnvironment(aiResponse) {
@@ -231,7 +215,6 @@ describe("AquaGuard AI Worker", () => {
   // The AI response is mocked so the test remains predictable.
   test("chat returns an AI response for an approved user", async () => {
     mockUserApproval(true);
-    mockTankRead();
 
     const env = createEnvironment({
       choices: [
@@ -269,7 +252,6 @@ describe("AquaGuard AI Worker", () => {
   // appearing to be a successful chat response.
   test("chat handles an empty AI response", async () => {
     mockUserApproval(true);
-    mockTankRead();
 
     const env = createEnvironment({ response: "" });
 
