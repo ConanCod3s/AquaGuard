@@ -4,7 +4,7 @@ AquaGuard is an AI-integrated aquarium monitoring application developed as part 
 
 **Live Application:** [AquaGuard](https://aquaguard-ai-worker.conancod3s.workers.dev/)
 
-**Version:** [Pending final release confirmation]
+**Version:** v1.2.0
 
 ## Project Scope
 
@@ -270,7 +270,7 @@ For detailed prerequisites, environment configuration, external service setup, b
 ### Joshua Cohen — Interface Designer and API Contracts
 
 - Define how application components communicate.
-- Specify API endpoints such as `GET /api/tanks`.
+- Specify API endpoints and component interfaces.
 - Define JSON request and response formats.
 - Document component methods, data types, validation rules, and error handling.
 - Deliver the interface contracts and data structures.
@@ -286,7 +286,7 @@ For detailed prerequisites, environment configuration, external service setup, b
 ### Ronnie Allen — Interface Designer and API Contracts
 
 - Define how application components communicate.
-- Specify API endpoints such as `GET /api/tanks`.
+- Specify API endpoints and component interfaces.
 - Define JSON request and response formats.
 - Document component methods, data types, validation rules, and error handling.
 - Deliver the interface contracts and data structures.
