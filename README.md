@@ -39,7 +39,8 @@ AquaGuard uses a serverless architecture that combines React and Cloudflare for 
 
 ### System Architecture Diagram
 
-[Pending final architecture diagram verification]
+![AquaGuard System Architecture](docs/AquaGuard_Final_Architecture.png)
+
 ## Design Alternatives Considered
 
 | Option | Decision |
