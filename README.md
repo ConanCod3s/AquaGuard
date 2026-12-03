@@ -315,6 +315,17 @@ For detailed prerequisites, environment configuration, external service setup, b
 - Reconciled source-code findings with developer-provided technical information to distinguish implemented functionality from deferred enhancements.
 - Coordinated team deliverables, internal deadlines, documentation reviews, and technical verification requirements.
 
+### Jesse Crowley — Database Architect and Backend Quality Assurance
+
+- Design and document the Firebase Firestore data model.
+- Define database collections, document structures, relationships, and data types.
+- Develop and maintain the UML class diagram representing the system's data model.
+- Document database constraints, validation requirements, and data organization.
+- Configure backend testing and contribute to automated unit tests.
+- Peer-review backend code and test cases to verify functionality and identify potential issues.
+- Coordinate with team members to maintain consistency between the database, application components, and system architecture.
+- Deliver the Firebase data model specification, UML class diagram, and backend testing contributions.
+
 Peer review and collaboration were shared team responsibilities throughout the project, supporting consistency between the documentation, system architecture, code, and final application.
 
 ## References
