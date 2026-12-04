@@ -326,6 +326,17 @@ For detailed prerequisites, environment configuration, external service setup, b
 - Coordinate with team members to maintain consistency between the database, application components, and system architecture.
 - Deliver the Firebase data model specification, UML class diagram, and backend testing contributions.
 
+### Austin Bastion — Integration Lead and Software Quality Assurance
+
+- Developed nine automated AI Worker tests covering authentication, request validation, approved-user access, successful AI responses, and failure handling.
+- Integrated AI Worker testing into the GitHub Actions CI pipeline.
+- Conducted peer review of the temperature conversion implementation.
+- Reviewed frontend, backend, and AI integration functionality to identify security, reliability, and maintainability concerns.
+- Created and reviewed GitHub issues covering authentication, tank ownership, Firestore integration, simulation controls, historical readings, documentation, and error handling.
+- Addressed critical backend dependency vulnerabilities, reducing reported findings from 31 to 27 and eliminating both critical findings in the tested dependency remediation branch.
+- Verified backend functionality through automated testing and reviewed outstanding technical debt for future development.
+- Contributed to final release readiness through code review, dependency analysis, testing, and verification of implemented functionality.
+- 
 Peer review and collaboration were shared team responsibilities throughout the project, supporting consistency between the documentation, system architecture, code, and final application.
 
 ## References
