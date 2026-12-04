@@ -265,6 +265,12 @@ For detailed prerequisites, environment configuration, external service setup, b
 
 [Installation Guide link pending completion.]
 
+### API Documentation
+
+For details on API endpoints, authentication, request and response
+formats, error handling, and support ticket escalation, refer to the
+[API Documentation](./API.md).
+
 ## Team Roles and Contributions
 
 ### Gregory Chambers — Lead Architect and System Design
@@ -336,7 +342,8 @@ For detailed prerequisites, environment configuration, external service setup, b
 - Addressed critical backend dependency vulnerabilities, reducing reported findings from 31 to 27 and eliminating both critical findings in the tested dependency remediation branch.
 - Verified backend functionality through automated testing and reviewed outstanding technical debt for future development.
 - Contributed to final release readiness through code review, dependency analysis, testing, and verification of implemented functionality.
-- 
+- Authored and verified the API documentation, covering endpoint functionality, authentication, request and response formats, error handling, and support ticket escalation.
+
 Peer review and collaboration were shared team responsibilities throughout the project, supporting consistency between the documentation, system architecture, code, and final application.
 
 ## References
