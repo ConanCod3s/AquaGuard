@@ -86,6 +86,8 @@ AI output is informational and does not replace aquarium-specific guidance.
 
 ## Local development
 
+See [InstallationInstructions.md](./InstallationInstructions.md) for more in-depth setup and deployment instructions.
+
 From the repository root:
 
 ```bash
