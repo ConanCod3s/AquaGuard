@@ -265,7 +265,7 @@ For detailed prerequisites, environment configuration, external service setup, b
 
 [Installation Guide link pending completion.]
 
-## User Manual
+### User Manual
 
 For step-by-step instructions on account access, aquarium monitoring, simulation controls, AI assistance, support ticket escalation, and troubleshooting, refer to the [AquaGuard User Manual](docs/AquaGuard_User_Manual.pdf).
 
