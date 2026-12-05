@@ -137,6 +137,8 @@ The backend folder contains the backend workspace and its formatting configurati
 - Document how AI failures or unavailable services are handled.
 - Ensure AI integration does not interfere with normal application functions.
 - Deliver the AI integration strategy in coordination with the architecture and interface contracts.
+- Created a test for the font end pages to test that the UI elements were where they needed to be and worked as intended. 
+- Compiled a more in-depth installation guide with some basic troubleshooting steps.
 
 ### Ronnie Allen — Interface Designer and API Contracts
 
