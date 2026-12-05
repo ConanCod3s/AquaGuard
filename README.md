@@ -88,20 +88,6 @@ AI output is informational and does not replace aquarium-specific guidance.
 
 See [InstallationInstructions.md](./InstallationInstructions.md) for more in-depth setup and deployment instructions.
 
-From the repository root:
-
-```bash
-npm run install:all
-npm run format
-```
-
-To run the frontend:
-
-```bash
-cd Frontend
-npm run dev
-```
-
 Useful frontend checks:
 
 ```bash
