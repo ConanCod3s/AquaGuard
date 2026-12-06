@@ -4,7 +4,7 @@ AquaGuard is an AI-integrated aquarium monitoring application developed as part 
 
 **Live Application:** [AquaGuard](https://aquaguard-ai-worker.conancod3s.workers.dev/)
 
-**Version:** v1.2.0
+**Version:** v1.1.3
 
 ## Project Scope
 
@@ -173,6 +173,58 @@ Each support ticket contains the following information:
 
 Ticket details appear in the selected tank's **Tickets** tab and are accessible to all approved users.
 
+## Testing and Performance
+
+AquaGuard was evaluated through automated testing, manual functional testing, code reviews, and production monitoring. Testing focused on application functionality, authorization, simulation behavior, AI integration, error handling, and support ticket escalation.
+
+### Automated Testing
+
+Automated tests are integrated into the GitHub Actions continuous integration (CI) workflow. The workflow validates the frontend, Firebase backend, and AI Worker through application-specific tests, linting, build checks, and Worker validation.
+
+| Component | Testing Results |
+| --- | --- |
+| React frontend | 13 tests passed across four suites during a previously verified test run. |
+| Firebase backend | 14 automated tests defined across two test suites. |
+| AI Worker | 9 of 9 tests passed in 0.566 seconds during API documentation verification. |
+
+Frontend and backend testing generate code coverage reports. The reported testing results reflect previously verified test runs and should not be interpreted as measurements specific to the final release.
+
+### Functional Testing
+
+Functional testing conducted on December 2, 2026, included normal freshwater, stressed freshwater, and marine aquarium configurations.
+
+| Test Scenario | Observed Result |
+| --- | --- |
+| Normal freshwater conditions | No immediate warnings reported. |
+| Elevated temperature of 81°F | The AI assistant identified the abnormal condition and explained potential effects on aquarium health. |
+| Marine aquarium conditions | The AI assistant interpreted available readings and acknowledged missing measurements, including salinity. |
+| Simulation controls | Simulation updates, anomaly injection, and reading resets were evaluated. |
+| Support ticket escalation | Escalation confirmation, cancellation, automatic escalation, and duplicate ticket prevention were evaluated. |
+| AI response availability | All 41 submitted questions received responses. |
+
+The observed response completion rate was 100% during this functional testing session. This result demonstrates response availability within the tested scenarios but does not establish the accuracy of AI-generated guidance.
+
+### Performance Metrics
+
+Production performance measurements were collected from Cloudflare Workers on December 2, 2026, while version v1.1.2 was deployed.
+
+| Metric | Observed Result |
+| --- | --- |
+| Worker invocations over 24 hours | 53 |
+| Worker errors over 24 hours | 0 |
+| Observed AI chat requests sampled | 23 |
+| Mean observed AI chat request duration | 3.17 seconds |
+| Observed AI chat request duration range | 1.66–4.98 seconds |
+| Observed ticket confirmation request duration | 356 milliseconds |
+
+These measurements represent observed Worker request performance rather than end-to-end browser response times or isolated AI inference times. The Cloudflare measurements and manual functional testing results represent separate observations.
+
+### Reliability and Scalability
+
+The testing results demonstrate AquaGuard's ability to interpret simulated water conditions, recognize abnormal readings through AI-assisted analysis, and support controlled escalation. However, physical sensor validation, independent verification of AI guidance, expanded performance monitoring, and larger-scale reliability testing remain areas for future development.
+
+The serverless architecture supports managed cloud infrastructure, but application performance under sustained or concurrent high-volume usage has not been independently validated.
+
 ## Local Development
 
 ### Prerequisites
@@ -261,9 +313,7 @@ Deployment requires the appropriate service configuration, credentials, and perm
 
 ### Installation Guide
 
-For detailed prerequisites, environment configuration, external service setup, backend startup, deployment, and troubleshooting instructions, refer to the Installation Guide.
-
-[Installation Guide link pending completion.]
+For detailed prerequisites, environment configuration, external service setup, backend startup, deployment, and troubleshooting instructions, refer to the [Installation Guide](docs/InstallationInstructions.md).
 
 ### User Manual
 
@@ -272,10 +322,39 @@ For step-by-step instructions on account access, aquarium monitoring, simulation
 ### API Documentation
 
 For details on API endpoints, authentication, request and response
-formats, error handling, and support ticket escalation, refer to the
-[API Documentation](./API.md).
+formats, error handling, and support ticket escalation, refer to the [API Documentation](docs/API.md).
 
 ## Team Roles and Contributions
+
+### Ronnie Allen — Interface Designer and API Contracts
+
+- Define how application components communicate.
+- Specify API endpoints and component interfaces.
+- Define JSON request and response formats.
+- Document component methods, data types, validation rules, and error handling.
+- Deliver the interface contracts and data structures.
+
+### Austin Bastion — Integration Lead and Software Quality Assurance
+
+- Developed nine automated AI Worker tests covering authentication, request validation, approved-user access, successful AI responses, and failure handling.
+- Integrated AI Worker testing into the GitHub Actions CI pipeline.
+- Conducted peer review of the temperature conversion implementation.
+- Reviewed frontend, backend, and AI integration functionality to identify security, reliability, and maintainability concerns.
+- Created and reviewed GitHub issues covering authentication, tank ownership, Firestore integration, simulation controls, historical readings, documentation, and error handling.
+- Addressed critical backend dependency vulnerabilities, reducing reported findings from 31 to 27 and eliminating both critical findings in the tested dependency remediation branch.
+- Verified backend functionality through automated testing and reviewed outstanding technical debt for future development.
+- Contributed to final release readiness through code review, dependency analysis, testing, and verification of implemented functionality.
+- Authored and verified the API documentation, covering endpoint functionality, authentication, request and response formats, error handling, and support ticket escalation.
+
+### Rhyanna Bosch — Integration Lead and AI Architecture
+
+- Plan how the AI component integrates with the application.
+- Define the data sent to and returned from the AI service.
+- Document how AI failures or unavailable services are handled.
+- Ensure AI integration does not interfere with normal application functions.
+- Deliver the AI integration strategy in coordination with the architecture and interface contracts.
+- Created a front-end test to verify UI element placement and functionality.
+- Developed a comprehensive installation guide covering environment configuration, local setup, deployment, and troubleshooting.
 
 ### Gregory Chambers — Lead Architect and System Design
 
@@ -293,21 +372,16 @@ formats, error handling, and support ticket escalation, refer to the
 - Document component methods, data types, validation rules, and error handling.
 - Deliver the interface contracts and data structures.
 
-### Rhyanna Bosch — Integration Lead and AI Architecture
+### Jesse Crowley — Database Architect and Backend Quality Assurance
 
-- Plan how the AI feature connects to the system.
-- Define what data is sent to the AI and what it returns.
-- Document how AI failures or unavailable services are handled.
-- Ensure AI integration does not interfere with normal application functions.
-- Deliver the AI integration strategy in coordination with the architecture and interface contracts.
-
-### Ronnie Allen — Interface Designer and API Contracts
-
-- Define how application components communicate.
-- Specify API endpoints and component interfaces.
-- Define JSON request and response formats.
-- Document component methods, data types, validation rules, and error handling.
-- Deliver the interface contracts and data structures.
+- Design and document the Firebase Firestore data model.
+- Define database collections, document structures, relationships, and data types.
+- Develop and maintain the UML class diagram representing the system's data model.
+- Document database constraints, validation requirements, and data organization.
+- Configure backend testing and contribute to automated unit tests.
+- Peer-review backend code and test cases to verify functionality and identify potential issues.
+- Coordinate with team members to maintain consistency between the database, application components, and system architecture.
+- Deliver the Firebase data model specification, UML class diagram, and backend testing contributions.
 
 ### Tiffany Mitchell — Integration Lead and Technical Documentation
 
@@ -324,29 +398,6 @@ formats, error handling, and support ticket escalation, refer to the
 - Developed and maintained the final portfolio documentation checklist and Technical Fact Sheet to support documentation accuracy, consistency, and rubric compliance.
 - Reconciled source-code findings with developer-provided technical information to distinguish implemented functionality from deferred enhancements.
 - Coordinated team deliverables, internal deadlines, documentation reviews, and technical verification requirements.
-
-### Jesse Crowley — Database Architect and Backend Quality Assurance
-
-- Design and document the Firebase Firestore data model.
-- Define database collections, document structures, relationships, and data types.
-- Develop and maintain the UML class diagram representing the system's data model.
-- Document database constraints, validation requirements, and data organization.
-- Configure backend testing and contribute to automated unit tests.
-- Peer-review backend code and test cases to verify functionality and identify potential issues.
-- Coordinate with team members to maintain consistency between the database, application components, and system architecture.
-- Deliver the Firebase data model specification, UML class diagram, and backend testing contributions.
-
-### Austin Bastion — Integration Lead and Software Quality Assurance
-
-- Developed nine automated AI Worker tests covering authentication, request validation, approved-user access, successful AI responses, and failure handling.
-- Integrated AI Worker testing into the GitHub Actions CI pipeline.
-- Conducted peer review of the temperature conversion implementation.
-- Reviewed frontend, backend, and AI integration functionality to identify security, reliability, and maintainability concerns.
-- Created and reviewed GitHub issues covering authentication, tank ownership, Firestore integration, simulation controls, historical readings, documentation, and error handling.
-- Addressed critical backend dependency vulnerabilities, reducing reported findings from 31 to 27 and eliminating both critical findings in the tested dependency remediation branch.
-- Verified backend functionality through automated testing and reviewed outstanding technical debt for future development.
-- Contributed to final release readiness through code review, dependency analysis, testing, and verification of implemented functionality.
-- Authored and verified the API documentation, covering endpoint functionality, authentication, request and response formats, error handling, and support ticket escalation.
 
 Peer review and collaboration were shared team responsibilities throughout the project, supporting consistency between the documentation, system architecture, code, and final application.
 
