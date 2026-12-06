@@ -3,12 +3,14 @@ import {
   useTemperatureUnit,
 } from "../../utils/temperature";
 import "./TankCard.css";
+import { getTankStatus } from "../../utils/tankStatus";
 
 function TankCard({ currentUser, onSelect, tank }) {
   const { unit, symbol } = useTemperatureUnit();
   const isOwner = currentUser.uid === tank.ownerId;
+  const status = getTankStatus(tank);
   const statusClass =
-    tank.status === "Warning" ? "status-warning" : "status-normal";
+    status === "Warning" ? "status-warning" : "status-normal";
 
   return (
     <article className="tank-card">
@@ -17,7 +19,7 @@ function TankCard({ currentUser, onSelect, tank }) {
           <p className="eyebrow">{tank.type}</p>
           <h2>{tank.name}</h2>
         </div>
-        <span className={`status ${statusClass}`}>{tank.status}</span>
+        <span className={`status ${statusClass}`}>{status}</span>
       </div>
       <dl className="tank-summary">
         <div>

@@ -4,16 +4,13 @@ import AIChat from "./AIChat/AIChat";
 import Monitoring from "./Monitoring/Monitoring";
 import Simulations from "./Simulations/Simulations";
 import "./TankDetailPage.css";
+import { getTankStatus } from "../../utils/tankStatus";
 
-function TankDetailPage({
-  currentUser,
-  onBack,
-  onSignOut,
-  tank,
-}) {
+function TankDetailPage({ currentUser, onBack, onSignOut, tank }) {
   const isOwner = currentUser.uid === tank.ownerId;
+  const status = getTankStatus(tank);
   const statusClass =
-    tank.status === "Warning" ? "status-warning" : "status-normal";
+    status === "Warning" ? "status-warning" : "status-normal";
   return (
     <div className="app-shell">
       <AppHeader
@@ -32,15 +29,11 @@ function TankDetailPage({
             <h1>{tank.name}</h1>
             <p>{tank.gallons} gallons</p>
           </div>
-          <span className={`status ${statusClass}`}>{tank.status}</span>
+          <span className={`status ${statusClass}`}>{status}</span>
         </section>
         <div className="detail-grid">
           <Monitoring tank={tank} />
-          <AIChat
-            key={tank.id}
-            tank={tank}
-            currentUser={currentUser}
-          />
+          <AIChat key={tank.id} tank={tank} currentUser={currentUser} />
         </div>
         {isOwner && <Simulations key={tank.id} tank={tank} />}
       </main>
